@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Booking System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-dark bg-primary mb-4">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1">🏠 Hotel Booking System</span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 class="mb-4">Available Houses</h2>
+        
+        <div class="row">
+            {% for house in houses %}
+            
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    {% if house.image %}
+                    <img src="{{ house.image.url }}" class="card-img-top" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                    <img src="https://via.placeholder.com/300x200?text=No+Image" class="card-img-top">
+                    {% endif %}
+                    
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ house.title }}</h5>
+                        <p class="card-text">
+                            <b>📍 Location:</b> {{ house.location }}<br>
+                            <b>🛏️ Bedrooms:</b> {{ house.bedrooms }}<br>
+                            <b class="text-success">💰 Tsh {{ house.price }}/month</b>
+                        </p>
+                        <p class="card-text text-muted small">{{ house.description|truncatewords:15 }}</p>
+                        
+                        <div class="mt-auto d-grid gap-2">
+                            <a href="{% url 'house_detail' house.pk %}" class="btn btn-outline-primary">View Details</a>
+                            <a href="{% url 'house_detail' house.pk %}" class="btn btn-success">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% empty %}
+            <div class="col-12">
+                <div class="alert alert-warning text-center">
+                    No houses available yet. Go to <a href="/admin/">/admin</a> to add houses.
+                </div>
+            </div>
+            
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

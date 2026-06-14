@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Hotel Booking System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: url('https://images.unsplash.com/photo-1566073771259-6a8506099945') no-repeat center/cover;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .overlay {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 60px 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 700px;
+        }
+        .overlay h1 {
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .overlay p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    {% extends 'base.html' %}
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+<div class="container-fluid p-0">
+  <div class="vh-100 d-flex align-items-center justify-content-center text-center text-white" 
+       style="background: url('https://images.unsplash.com/photo-1571896349842-33c89424b24d?q=80&w=2080') center/cover no-repeat; margin-top: -56px;">
+    
+    <div class="bg-dark bg-opacity-50 p-5 rounded-4">
+      <h1 class="display-4 fw-bold mb-3">Welcome to Hotel Booking System</h1>
+      <p class="lead mb-4">Find and book your perfect stay. Comfortable houses, great locations, affordable prices.</p>
+      
+      <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+        {% if user.is_authenticated %}
+          <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg me-sm-2">Login</a>
+          <a href="{% url 'register' %}" class="btn btn-warning btn-lg">Register</a>
+        {% else %}
+          <a href="{% url 'house_list' %}" class="btn btn-success btn-lg">View Available Houses</a>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+</body>
+</html>
